@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kampus - Web Semantik & Notifikasi WhatsApp</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1d4ed8;
+            --wa-green: #25D366;
+            --wa-green-hover: #1eb956;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge-semantik {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: #1e293b;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .semantic-tag {
+            font-size: 0.75rem;
+            color: #0284c7;
+            font-family: monospace;
+            font-weight: normal;
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus, input[type="tel"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--wa-green);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background: var(--wa-green-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .wa-options {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .wa-options label {
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+        }
+
+        .code-preview {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            max-height: 280px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .table-responsive {
+            margin-top: 24px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .btn-wa-direct {
+            background: var(--wa-green);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-wa-direct:hover {
+            background: var(--wa-green-hover);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .alert-success {
+            display: none;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Sistem Informasi Kampus Berbasis Web Semantik</h1>
+            <p>Implementasi Representasi Data Standar Schema.org (JSON-LD & RDF Triples) dengan Notifikasi Otomatis WhatsApp</p>
+            <span class="badge-semantik">Ontology: https://schema.org/Person & CollegeOrUniversity</span>
+        </header>
+
+        <div id="alertSuccess" class="alert-success">
+            <strong>Berhasil!</strong> Data berhasil disimpan dalam format Web Semantik dan notifikasi WhatsApp sedang dibuka...
+        </div>
+
+        <div class="grid-layout">
+            <!-- Form Input (Sesuai Sketsa Papan Tulis) -->
+            <section class="card" itemscope itemtype="https://schema.org/EducationalOrganization">
+                <h2>
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"></path>
+                    </svg>
+                    Form Input Data Mahasiswa
+                </h2>
+
+                <form id="mahasiswaForm" onsubmit="handleSimpan(event)">
+                    <div class="form-group">
+                        <label for="nim">
+                            NIM:
+                            <span class="semantic-tag">[schema:identifier]</span>
+                        </label>
+                        <input type="text" id="nim" placeholder="Contoh: 1122001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama">
+                            Nama:
+                            <span class="semantic-tag">[schema:name]</span>
+                        </label>
+                        <input type="text" id="nama" placeholder="Contoh: Ahmad Rizki" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat">
+                            Alamat:
+                            <span class="semantic-tag">[schema:address]</span>
+                        </label>
+                        <input type="text" id="alamat" placeholder="Contoh: Jl. Raya Serang-Jakarta KM 03" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hp">
+                            HP / WhatsApp:
+                            <span class="semantic-tag">[schema:telephone]</span>
+                        </label>
+                        <input type="tel" id="hp" placeholder="Contoh: 081234567890" required>
+                    </div>
+
+                    <div class="wa-options">
+                        <label for="targetWA">Tujuan Pengiriman Notifikasi WA:</label>
+                        <select id="targetWA" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 4px;">
+                            <option value="student">Kirim ke Nomor Mahasiswa (HP di atas)</option>
+                            <option value="admin">Kirim ke Nomor Admin Kampus / Dosen</option>
+                        </select>
+                        <input type="tel" id="adminHP" placeholder="Nomor Admin (cth: 081299998888)" style="display: none; margin-top: 8px; width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+
+                    <!-- Tombol Simpan -> Notifikasi ke WA Sesuai Soal -->
+                    <button type="submit" class="btn-submit" id="btnSimpan">
+                        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.199.534 1.286.044.087.073.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.072.043.419-.101.824z"/>
+                        </svg>
+                        Simpan & Kirim Notifikasi WA
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tampilan Representasi Web Semantik (Machine-Readable) -->
+            <section class="card">
+                <h2>
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                    Representasi Web Semantik
+                </h2>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('jsonld')">JSON-LD (Schema.org)</button>
+                    <button class="tab-btn" onclick="switchTab('rdf')">RDF / N-Triples</button>
+                </div>
+
+                <div id="jsonldView" class="code-preview">// Data JSON-LD Web Semantik akan muncul di sini setelah Anda mengisi form dan menekan tombol Simpan...</div>
+                <div id="rdfView" class="code-preview" style="display: none;">// Data RDF Triples (Subject - Predicate - Object) akan digenerate di sini...</div>
+
+                <div style="margin-top: 14px; font-size: 0.85rem; color: #475569; background: #e0f2fe; padding: 10px; border-radius: 6px;">
+                    💡 <strong>Keterangan Semantik:</strong><br>
+                    Data di atas diformat menggunakan standar W3C & Schema.org sehingga dapat dipahami langsung oleh mesin pencari, agen cerdas, dan basis data graf (*Triplestore*).
+                </div>
+            </section>
+        </div>
+
+        <!-- Tabel Data Tersimpan -->
+        <section class="table-responsive">
+            <h2 style="font-size: 1.15rem; margin-bottom: 12px; color: #1e293b;">Data Mahasiswa Tersimpan</h2>
+            <table id="mahasiswaTable">
+                <thead>
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Alamat</th>
+                        <th>HP</th>
+                        <th>Format Semantik</th>
+                        <th>Aksi WA</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dinamis via JS -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Script Web Semantik Dinamis (JSON-LD) yang disuntikkan ke Head/Body -->
+    <script id="semanticScript" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollegeOrUniversity",
+      "name": "Universitas Bina Bangsa",
+      "department": {
+        "@type": "EducationalOrganization",
+        "name": "Fakultas Ilmu Komputer"
+      }
+    }
+    </script>
+
+    <script>
+        // Inisialisasi daftar mahasiswa
+        let daftarMahasiswa = [
+            {
+                nim: "2026001",
+                nama: "Budi Santoso",
+                alamat: "Kota Serang, Banten",
+                hp: "081234567890"
+            }
+        ];
+
+        let activeTab = 'jsonld';
+
+        document.getElementById('targetWA').addEventListener('change', function(e) {
+            const adminInput = document.getElementById('adminHP');
+            if (e.target.value === 'admin') {
+                adminInput.style.display = 'block';
+                adminInput.required = true;
+            } else {
+                adminInput.style.display = 'none';
+                adminInput.required = false;
+            }
+        });
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'jsonld') {
+                document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+                document.getElementById('jsonldView').style.display = 'block';
+                document.getElementById('rdfView').style.display = 'none';
+            } else {
+                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+                document.getElementById('jsonldView').style.display = 'none';
+                document.getElementById('rdfView').style.display = 'block';
+            }
+        }
+
+        // Format nomor HP ke standar internasional WhatsApp (62xxx)
+        function formatNomorWA(hp) {
+            let clean = hp.replace(/[^0-9]/g, '');
+            if (clean.startsWith('0')) {
+                clean = '62' + clean.substring(1);
+            } else if (!clean.startsWith('62')) {
+                clean = '62' + clean;
+            }
+            return clean;
+        }
+
+        // Fungsi Membangun Pesan Notifikasi WhatsApp
+        function buatPesanWA(nim, nama, alamat, hp) {
+            const waktu = new Date().toLocaleString('id-ID');
+            const pesan = 
+`🎓 *NOTIFIKASI DATA MAHASISWA BARU* 🎓
+_Fakultas Ilmu Komputer - Universitas Bina Bangsa_
+------------------------------------------------
+📌 *NIM*      : ${nim}
+👤 *Nama*     : ${nama}
+🏠 *Alamat*   : ${alamat}
+📱 *No. HP*   : ${hp}
+⏰ *Waktu*    : ${waktu}
+------------------------------------------------
+🌐 *Status Web Semantik*:
+- Standar: Schema.org (Person)
+- Format: JSON-LD & RDF Triples
+- Terdaftar dalam sistem kampus secara otomatis.
+------------------------------------------------
+_Pesan ini dikirim otomatis oleh Sistem Web Semantik._`;
+            return pesan;
+        }
+
+        // Fungsi Simpan (Triggered saat tombol Simpan ditekan)
+        function handleSimpan(event) {
+            event.preventDefault();
+
+            const nim = document.getElementById('nim').value.trim();
+            const nama = document.getElementById('nama').value.trim();
+            const alamat = document.getElementById('alamat').value.trim();
+            const hp = document.getElementById('hp').value.trim();
+
+            const targetWA = document.getElementById('targetWA').value;
+            let nomorTujuan = hp;
+            if (targetWA === 'admin') {
+                nomorTujuan = document.getElementById('adminHP').value.trim() || hp;
+            }
+
+            const dataBaru = { nim, nama, alamat, hp };
+            daftarMahasiswa.unshift(dataBaru);
+
+            // 1. Generate Representasi Web Semantik (JSON-LD & RDF)
+            updateSemanticView(dataBaru);
+
+            // 2. Render Tabel
+            renderTable();
+
+            // 3. Tampilkan Alert
+            const alertBox = document.getElementById('alertSuccess');
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 6000);
+
+            // 4. Kirim Notifikasi ke WhatsApp
+            kirimKeWhatsApp(nomorTujuan, nim, nama, alamat, hp);
+
+            // Reset Form
+            document.getElementById('mahasiswaForm').reset();
+        }
+
+        function kirimKeWhatsApp(noTujuan, nim, nama, alamat, hp) {
+            const waNumber = formatNomorWA(noTujuan);
+            const teksPesan = buatPesanWA(nim, nama, alamat, hp);
+            const encodedText = encodeURIComponent(teksPesan);
+            
+            // Menggunakan API resmi wa.me / api.whatsapp.com
+            const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodedText}`;
+
+            // Buka WhatsApp di tab baru
+            window.open(waUrl, '_blank');
+        }
+
+        function updateSemanticView(data) {
+            // Pembuatan Representasi JSON-LD (Schema.org)
+            const jsonLdData = {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "@id": `https://kampus.ac.id/mahasiswa/${data.nim}`,
+                "identifier": data.nim,
+                "name": data.nama,
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": data.alamat
+                },
+                "telephone": data.hp,
+                "memberOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Universitas Bina Bangsa"
+                }
+            };
+
+            document.getElementById('jsonldView').textContent = JSON.stringify(jsonLdData, null, 2);
+
+            // Pembuatan Representasi RDF N-Triples (Subject - Predicate - Object)
+            const uriSubjek = `<https://kampus.ac.id/mahasiswa/${data.nim}>`;
+            const rdfTriples = 
+`${uriSubjek} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Person> .
+${uriSubjek} <https://schema.org/identifier> "${data.nim}"^^<http://www.w3.org/2001/XMLSchema#string> .
+${uriSubjek} <https://schema.org/name> "${data.nama}"^^<http://www.w3.org/2001/XMLSchema#string> .
+${uriSubjek} <https://schema.org/address> "${data.alamat}"^^<http://www.w3.org/2001/XMLSchema#string> .
+${uriSubjek} <https://schema.org/telephone> "${data.hp}"^^<http://www.w3.org/2001/XMLSchema#string> .
+${uriSubjek} <https://schema.org/memberOf> <https://kampus.ac.id/universitas/bina-bangsa> .`;
+
+            document.getElementById('rdfView').textContent = rdfTriples;
+
+            // Update tag script ld+json di dokumen DOM
+            let dynamicScript = document.getElementById('dynamic-student-ld');
+            if (!dynamicScript) {
+                dynamicScript = document.createElement('script');
+                dynamicScript.id = 'dynamic-student-ld';
+                dynamicScript.type = 'application/ld+json';
+                document.head.appendChild(dynamicScript);
+            }
+            dynamicScript.textContent = JSON.stringify(jsonLdData);
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            daftarMahasiswa.forEach(mhs => {
+                const tr = document.createElement('tr');
+                tr.setAttribute('itemscope', '');
+                tr.setAttribute('itemtype', 'https://schema.org/Person');
+
+                const waTarget = formatNomorWA(mhs.hp);
+                const pesan = encodeURIComponent(buatPesanWA(mhs.nim, mhs.nama, mhs.alamat, mhs.hp));
+
+                tr.innerHTML = `
+                    <td itemprop="identifier"><strong>${mhs.nim}</strong></td>
+                    <td itemprop="name">${mhs.nama}</td>
+                    <td itemprop="address">${mhs.alamat}</td>
+                    <td itemprop="telephone">${mhs.hp}</td>
+                    <td><span class="badge-semantik" style="font-size: 0.7rem;">Schema.org / JSON-LD</span></td>
+                    <td>
+                        <a href="https://api.whatsapp.com/send?phone=${waTarget}&text=${pesan}" target="_blank" class="btn-wa-direct">
+                            Kirim WA
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render awal saat halaman dimuat
+        window.onload = function() {
+            updateSemanticView(daftarMahasiswa[0]);
+            renderTable();
+        };
+    </script>
+</body>
+</html>
